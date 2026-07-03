@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Distributor Core OS",
+    "slug": "distributor-core-os",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0052CC"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.distributor.coreos"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0052CC"
+      },
+      "package": "com.distributor.coreos"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow Distributor Core OS to access your location."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Distributor Core OS to access your camera for barcode scanning.",
+          "microphonePermission": "Allow Distributor Core OS to access your microphone."
+        }
+      ],
+      "expo-asset"
+    ],
+    "experiments": {
+      "tsconfigPaths": true
+    }
+  }
+}
