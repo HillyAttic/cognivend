@@ -15,6 +15,12 @@ import { useDispatch } from 'react-redux';
 import { loginSuccess } from '../../store/slices/authSlice';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
+const PREMIUM_NAVY = '#0F2167';
+const PREMIUM_SURFACE = '#FFFFFF';
+const PREMIUM_BG = '#F8FAFC';
+const PREMIUM_TEXT = '#1E293B';
+const PREMIUM_MUTED = '#64748B';
+
 export default function RegisterScreen({ navigation, route }: any) {
   const dispatch = useDispatch();
   const { role } = route.params || { role: 'retailer' };
@@ -70,7 +76,9 @@ export default function RegisterScreen({ navigation, route }: any) {
       >
         <ScrollView contentContainerStyle={styles.scrollContent}>
           <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-            <MaterialCommunityIcons name="chevron-left" size={28} color="#0052CC" />
+            <View style={styles.backButtonInner}>
+              <MaterialCommunityIcons name="arrow-left" size={22} color={PREMIUM_NAVY} />
+            </View>
           </TouchableOpacity>
 
           <View style={styles.header}>
@@ -82,11 +90,11 @@ export default function RegisterScreen({ navigation, route }: any) {
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Full Name</Text>
               <View style={styles.inputContainer}>
-                <MaterialCommunityIcons name="account-outline" size={20} color="#999" />
+                <MaterialCommunityIcons name="account" size={20} color={PREMIUM_MUTED} />
                 <TextInput
                   style={styles.input}
                   placeholder="Enter your full name"
-                  placeholderTextColor="#999"
+                  placeholderTextColor={PREMIUM_MUTED}
                   value={name}
                   onChangeText={setName}
                   editable={!loading}
@@ -97,11 +105,11 @@ export default function RegisterScreen({ navigation, route }: any) {
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Email Address</Text>
               <View style={styles.inputContainer}>
-                <MaterialCommunityIcons name="email-outline" size={20} color="#999" />
+                <MaterialCommunityIcons name="email" size={20} color={PREMIUM_MUTED} />
                 <TextInput
                   style={styles.input}
                   placeholder="Enter your email"
-                  placeholderTextColor="#999"
+                  placeholderTextColor={PREMIUM_MUTED}
                   value={email}
                   onChangeText={setEmail}
                   keyboardType="email-address"
@@ -113,11 +121,11 @@ export default function RegisterScreen({ navigation, route }: any) {
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Company/Store Name</Text>
               <View style={styles.inputContainer}>
-                <MaterialCommunityIcons name="store-outline" size={20} color="#999" />
+                <MaterialCommunityIcons name="store" size={20} color={PREMIUM_MUTED} />
                 <TextInput
                   style={styles.input}
                   placeholder="Enter company name"
-                  placeholderTextColor="#999"
+                  placeholderTextColor={PREMIUM_MUTED}
                   value={company}
                   onChangeText={setCompany}
                   editable={!loading}
@@ -128,11 +136,11 @@ export default function RegisterScreen({ navigation, route }: any) {
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Phone Number</Text>
               <View style={styles.inputContainer}>
-                <MaterialCommunityIcons name="phone-outline" size={20} color="#999" />
+                <MaterialCommunityIcons name="phone" size={20} color={PREMIUM_MUTED} />
                 <TextInput
                   style={styles.input}
                   placeholder="Enter phone number"
-                  placeholderTextColor="#999"
+                  placeholderTextColor={PREMIUM_MUTED}
                   value={phone}
                   onChangeText={setPhone}
                   keyboardType="phone-pad"
@@ -144,11 +152,11 @@ export default function RegisterScreen({ navigation, route }: any) {
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Password</Text>
               <View style={styles.inputContainer}>
-                <MaterialCommunityIcons name="lock-outline" size={20} color="#999" />
+                <MaterialCommunityIcons name="lock" size={20} color={PREMIUM_MUTED} />
                 <TextInput
                   style={styles.input}
                   placeholder="Enter password"
-                  placeholderTextColor="#999"
+                  placeholderTextColor={PREMIUM_MUTED}
                   value={password}
                   onChangeText={setPassword}
                   secureTextEntry={!showPassword}
@@ -158,7 +166,7 @@ export default function RegisterScreen({ navigation, route }: any) {
                   <MaterialCommunityIcons
                     name={showPassword ? 'eye-off-outline' : 'eye-outline'}
                     size={20}
-                    color="#999"
+                    color={PREMIUM_MUTED}
                   />
                 </TouchableOpacity>
               </View>
@@ -167,11 +175,11 @@ export default function RegisterScreen({ navigation, route }: any) {
             <View style={styles.inputGroup}>
               <Text style={styles.label}>Confirm Password</Text>
               <View style={styles.inputContainer}>
-                <MaterialCommunityIcons name="lock-check-outline" size={20} color="#999" />
+                <MaterialCommunityIcons name="lock-check" size={20} color={PREMIUM_MUTED} />
                 <TextInput
                   style={styles.input}
                   placeholder="Confirm password"
-                  placeholderTextColor="#999"
+                  placeholderTextColor={PREMIUM_MUTED}
                   value={confirmPassword}
                   onChangeText={setConfirmPassword}
                   secureTextEntry={!showPassword}
@@ -206,70 +214,82 @@ export default function RegisterScreen({ navigation, route }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F7FA',
+    backgroundColor: PREMIUM_BG,
   },
   flex: {
     flex: 1,
   },
   scrollContent: {
     flexGrow: 1,
-    paddingHorizontal: 20,
-    paddingVertical: 20,
+    paddingHorizontal: 24,
+    paddingVertical: 24,
   },
   backButton: {
-    marginBottom: 20,
-    width: 40,
-    height: 40,
+    marginBottom: 24,
+    alignSelf: 'flex-start',
+  },
+  backButtonInner: {
+    width: 44,
+    height: 44,
+    borderRadius: 12,
+    backgroundColor: '#E0E7FF',
     justifyContent: 'center',
+    alignItems: 'center',
   },
   header: {
-    marginBottom: 30,
+    marginBottom: 32,
   },
   title: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: '700',
-    color: '#000',
+    color: PREMIUM_TEXT,
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: PREMIUM_MUTED,
   },
   form: {
-    marginBottom: 30,
+    marginBottom: 24,
   },
   inputGroup: {
-    marginBottom: 16,
+    marginBottom: 10,
   },
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#000',
-    marginBottom: 8,
+    color: PREMIUM_TEXT,
+    marginBottom: 6,
   },
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
-    borderRadius: 8,
-    paddingHorizontal: 12,
+    backgroundColor: PREMIUM_SURFACE,
+    borderRadius: 14,
+    paddingHorizontal: 14,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
-    gap: 8,
+    borderColor: '#E2E8F0',
+    gap: 10,
+    height: 52,
   },
   input: {
     flex: 1,
-    height: 44,
-    fontSize: 14,
-    color: '#000',
+    height: 52,
+    fontSize: 15,
+    color: PREMIUM_TEXT,
   },
   registerButton: {
-    backgroundColor: '#0052CC',
-    borderRadius: 8,
-    height: 48,
+    backgroundColor: PREMIUM_NAVY,
+    borderRadius: 14,
+    height: 52,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 20,
+    marginTop: 14,
+    shadowColor: '#0F2167',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 4,
   },
   disabledButton: {
     opacity: 0.6,
@@ -286,12 +306,12 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 14,
-    color: '#666',
+    color: PREMIUM_MUTED,
     marginBottom: 8,
   },
   loginLink: {
     fontSize: 14,
-    color: '#0052CC',
-    fontWeight: '600',
+    color: PREMIUM_NAVY,
+    fontWeight: '700',
   },
 });

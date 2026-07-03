@@ -11,6 +11,15 @@ import {
 } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
+const PREMIUM_NAVY = '#0F2167';
+const PREMIUM_SURFACE = '#FFFFFF';
+const PREMIUM_BG = '#F8FAFC';
+const PREMIUM_TEXT = '#1E293B';
+const PREMIUM_MUTED = '#64748B';
+const ACCENT_TEAL = '#14B8A6';
+const ACCENT_EMERALD = '#10B981';
+const ACCENT_AMBER = '#F59E0B';
+
 const MOCK_PICKLISTS = [
   {
     id: '1',
@@ -45,7 +54,6 @@ export default function PicklistScreen() {
   const handleScanItem = () => {
     if (scannedItem) {
       setScannedItem('');
-      // Update picked quantity logic would go here
     }
   };
 
@@ -55,22 +63,25 @@ export default function PicklistScreen() {
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {/* Active Picklist */}
-        <View style={styles.picklistHeader}>
+        <View style={styles.headerCard}>
           <View>
-            <Text style={styles.picklistNumber}>Active Picklist</Text>
+            <Text style={styles.picklistLabel}>Active Picklist</Text>
             <Text style={styles.orderNumber}>{activePicklist.orderNumber}</Text>
           </View>
-          <View style={[styles.statusBadge, { backgroundColor: activePicklist.status === 'active' ? '#E8F5E9' : '#FFF4E6' }]}>
-            <Text style={[styles.statusText, { color: activePicklist.status === 'active' ? '#2D5F2E' : '#FF9800' }]}>
+          <View style={[styles.statusBadge, { backgroundColor: activePicklist.status === 'active' ? ACCENT_EMERALD + '15' : ACCENT_AMBER + '15' }]}>
+            <Text style={[styles.statusText, { color: activePicklist.status === 'active' ? ACCENT_EMERALD : ACCENT_AMBER }]}>
               {activePicklist.status.toUpperCase()}
             </Text>
           </View>
         </View>
 
         {/* Progress Bar */}
-        <View style={styles.progressContainer}>
-          <Text style={styles.progressLabel}>Items Picked</Text>
-          <View style={styles.progressBar}>
+        <View style={styles.progressCard}>
+          <View style={styles.progressHeader}>
+            <Text style={styles.progressLabel}>Items Picked</Text>
+            <Text style={styles.progressPercentText}>{Math.round(completionPercent)}%</Text>
+          </View>
+          <View style={styles.progressBarBg}>
             <View style={[styles.progressFill, { width: `${completionPercent}%` }]} />
           </View>
           <Text style={styles.progressText}>{activePicklist.itemsPicked} / {activePicklist.itemsTotal} items</Text>
@@ -80,22 +91,22 @@ export default function PicklistScreen() {
         <View style={styles.scannerSection}>
           <Text style={styles.sectionTitle}>Scan Items</Text>
           <View style={styles.scannerInput}>
-            <MaterialCommunityIcons name="barcode" size={20} color="#0052CC" />
+            <MaterialCommunityIcons name="barcode-scan" size={22} color={PREMIUM_NAVY} />
             <TextInput
               style={styles.scanInput}
               placeholder="Scan barcode or enter SKU"
-              placeholderTextColor="#999"
+              placeholderTextColor={PREMIUM_MUTED}
               value={scannedItem}
               onChangeText={setScannedItem}
               autoFocus
             />
             {scannedItem ? (
               <TouchableOpacity onPress={() => setScannedItem('')}>
-                <MaterialCommunityIcons name="close" size={20} color="#999" />
+                <MaterialCommunityIcons name="close-circle" size={20} color={PREMIUM_MUTED} />
               </TouchableOpacity>
             ) : null}
           </View>
-          <TouchableOpacity style={styles.scanButton} onPress={handleScanItem}>
+          <TouchableOpacity style={styles.scanButton} onPress={handleScanItem} activeOpacity={0.85}>
             <MaterialCommunityIcons name="qrcode-scan" size={20} color="#FFFFFF" />
             <Text style={styles.scanButtonText}>Scan / Confirm</Text>
           </TouchableOpacity>
@@ -145,7 +156,7 @@ export default function PicklistScreen() {
 
         {/* Complete Picklist Button */}
         {completionPercent === 100 && (
-          <TouchableOpacity style={styles.completeButton}>
+          <TouchableOpacity style={styles.completeButton} activeOpacity={0.85}>
             <MaterialCommunityIcons name="check-circle" size={20} color="#FFFFFF" />
             <Text style={styles.completeButtonText}>Complete Picklist</Text>
           </TouchableOpacity>
@@ -156,40 +167,107 @@ export default function PicklistScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F7FA' },
-  scrollContent: { paddingHorizontal: 16, paddingVertical: 12 },
-  picklistHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 },
-  picklistNumber: { fontSize: 12, color: '#999', marginBottom: 4 },
-  orderNumber: { fontSize: 18, fontWeight: '700', color: '#000' },
-  statusBadge: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
-  statusText: { fontSize: 11, fontWeight: '600', textTransform: 'capitalize' },
-  progressContainer: { backgroundColor: '#FFFFFF', borderRadius: 12, padding: 16, marginBottom: 20 },
-  progressLabel: { fontSize: 12, color: '#666', marginBottom: 8 },
-  progressBar: { height: 8, backgroundColor: '#E0E0E0', borderRadius: 4, marginBottom: 8, overflow: 'hidden' },
-  progressFill: { height: '100%', backgroundColor: '#2D5F2E', borderRadius: 4 },
-  progressText: { fontSize: 12, fontWeight: '600', color: '#000' },
+  container: { flex: 1, backgroundColor: PREMIUM_BG },
+  scrollContent: { paddingHorizontal: 16, paddingVertical: 16, paddingBottom: 32 },
+  headerCard: {
+    backgroundColor: PREMIUM_SURFACE,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOpacity: 0.04,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
+  },
+  picklistLabel: { fontSize: 12, color: PREMIUM_MUTED, fontWeight: '600', marginBottom: 4 },
+  orderNumber: { fontSize: 24, fontWeight: '800', color: PREMIUM_TEXT, letterSpacing: -0.5 },
+  statusBadge: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 10 },
+  statusText: { fontSize: 11, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.5 },
+  progressCard: {
+    backgroundColor: PREMIUM_SURFACE,
+    borderRadius: 16,
+    padding: 18,
+    marginBottom: 20,
+    shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 12, shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
+  },
+  progressHeader: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10 },
+  progressLabel: { fontSize: 13, color: PREMIUM_MUTED, fontWeight: '600' },
+  progressPercentText: { fontSize: 14, fontWeight: '800', color: PREMIUM_NAVY },
+  progressBarBg: { height: 8, backgroundColor: '#E2E8F0', borderRadius: 4, marginBottom: 8, overflow: 'hidden' },
+  progressFill: { height: '100%', backgroundColor: PREMIUM_NAVY, borderRadius: 4 },
+  progressText: { fontSize: 12, fontWeight: '600', color: PREMIUM_TEXT },
   scannerSection: { marginBottom: 24 },
-  sectionTitle: { fontSize: 14, fontWeight: '600', color: '#000', marginBottom: 12 },
-  scannerInput: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFFFF', borderRadius: 8, paddingHorizontal: 12, marginBottom: 12, height: 44 },
-  scanInput: { flex: 1, marginHorizontal: 8, fontSize: 14, color: '#000' },
-  scanButton: { flexDirection: 'row', backgroundColor: '#0052CC', borderRadius: 8, height: 48, justifyContent: 'center', alignItems: 'center', gap: 8 },
-  scanButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  sectionTitle: { fontSize: 16, fontWeight: '800', color: PREMIUM_TEXT, marginBottom: 12 },
+  scannerInput: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: PREMIUM_SURFACE,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    marginBottom: 12,
+    height: 50,
+    shadowColor: '#000', shadowOpacity: 0.04, shadowRadius: 10, shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
+    gap: 10,
+  },
+  scanInput: { flex: 1, fontSize: 14, color: PREMIUM_TEXT, fontWeight: '500' },
+  scanButton: {
+    flexDirection: 'row',
+    backgroundColor: PREMIUM_NAVY,
+    borderRadius: 14,
+    height: 52,
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 8,
+    shadowColor: PREMIUM_NAVY,
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 4,
+  },
+  scanButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
   itemsSection: { marginBottom: 24 },
-  itemCard: { backgroundColor: '#FFFFFF', borderRadius: 12, padding: 12, marginBottom: 12 },
+  itemCard: {
+    backgroundColor: PREMIUM_SURFACE,
+    borderRadius: 16,
+    padding: 14,
+    marginBottom: 12,
+    shadowColor: '#000', shadowOpacity: 0.03, shadowRadius: 8, shadowOffset: { width: 0, height: 3 },
+    elevation: 2,
+  },
   itemHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 12 },
-  itemSku: { fontSize: 10, color: '#999', fontWeight: '600' },
-  itemName: { fontSize: 12, fontWeight: '600', color: '#000', marginTop: 2 },
-  checkmark: { width: 32, height: 32, backgroundColor: '#E0E0E0', borderRadius: 16, justifyContent: 'center', alignItems: 'center' },
-  checkmarkDone: { backgroundColor: '#2D5F2E' },
+  itemSku: { fontSize: 10, color: PREMIUM_MUTED, fontWeight: '700' },
+  itemName: { fontSize: 13, fontWeight: '700', color: PREMIUM_TEXT, marginTop: 2 },
+  checkmark: { width: 32, height: 32, backgroundColor: '#E2E8F0', borderRadius: 16, justifyContent: 'center', alignItems: 'center' },
+  checkmarkDone: { backgroundColor: ACCENT_EMERALD },
   itemQuantity: { flexDirection: 'row', gap: 12, marginBottom: 12 },
-  qtyBox: { flex: 1, backgroundColor: '#F5F7FA', borderRadius: 8, padding: 8, alignItems: 'center' },
-  qtyLabel: { fontSize: 10, color: '#999' },
-  qtyValue: { fontSize: 16, fontWeight: '700', color: '#0052CC', marginTop: 2 },
-  qtyValueDone: { color: '#2D5F2E' },
+  qtyBox: { flex: 1, backgroundColor: PREMIUM_BG, borderRadius: 10, padding: 10, alignItems: 'center' },
+  qtyLabel: { fontSize: 10, color: PREMIUM_MUTED, fontWeight: '600' },
+  qtyValue: { fontSize: 18, fontWeight: '800', color: PREMIUM_NAVY, marginTop: 4, letterSpacing: -0.3 },
+  qtyValueDone: { color: ACCENT_EMERALD },
   itemProgress: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  progressBarSmall: { flex: 1, height: 6, backgroundColor: '#E0E0E0', borderRadius: 3, overflow: 'hidden' },
-  progressFillSmall: { height: '100%', backgroundColor: '#0052CC', borderRadius: 3 },
-  progressPercent: { fontSize: 10, fontWeight: '600', color: '#0052CC', minWidth: 30, textAlign: 'right' },
-  completeButton: { flexDirection: 'row', backgroundColor: '#2D5F2E', borderRadius: 8, height: 48, justifyContent: 'center', alignItems: 'center', gap: 8, marginVertical: 24 },
-  completeButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '600' },
+  progressBarSmall: { flex: 1, height: 6, backgroundColor: '#E2E8F0', borderRadius: 3, overflow: 'hidden' },
+  progressFillSmall: { height: '100%', backgroundColor: PREMIUM_NAVY, borderRadius: 3 },
+  progressPercent: { fontSize: 11, fontWeight: '700', color: PREMIUM_NAVY, minWidth: 30, textAlign: 'right' },
+  completeButton: {
+    flexDirection: 'row',
+    backgroundColor: ACCENT_EMERALD,
+    borderRadius: 14,
+    height: 52,
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: 8,
+    marginVertical: 24,
+    shadowColor: ACCENT_EMERALD,
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 4,
+  },
+  completeButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
 });

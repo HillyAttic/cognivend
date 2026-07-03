@@ -18,8 +18,9 @@ function DashboardStack() {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerTintColor: '#0052CC',
-        headerTitleStyle: { fontWeight: '600' },
+        headerTintColor: '#0F2167',
+        headerTitleStyle: { fontWeight: '700', color: '#1E293B' },
+        headerStyle: { backgroundColor: '#F8FAFC', elevation: 0, shadowOpacity: 0 },
       }}
     >
       <Stack.Screen
@@ -35,8 +36,9 @@ function OrderStack() {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerTintColor: '#0052CC',
-        headerTitleStyle: { fontWeight: '600' },
+        headerTintColor: '#0F2167',
+        headerTitleStyle: { fontWeight: '700', color: '#1E293B' },
+        headerStyle: { backgroundColor: '#F8FAFC', elevation: 0, shadowOpacity: 0 },
       }}
     >
       <Stack.Screen
@@ -52,8 +54,9 @@ function WarehouseStack() {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerTintColor: '#0052CC',
-        headerTitleStyle: { fontWeight: '600' },
+        headerTintColor: '#0F2167',
+        headerTitleStyle: { fontWeight: '700', color: '#1E293B' },
+        headerStyle: { backgroundColor: '#F8FAFC', elevation: 0, shadowOpacity: 0 },
       }}
     >
       <Stack.Screen
@@ -74,8 +77,9 @@ function SalesStack() {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerTintColor: '#0052CC',
-        headerTitleStyle: { fontWeight: '600' },
+        headerTintColor: '#0F2167',
+        headerTitleStyle: { fontWeight: '700', color: '#1E293B' },
+        headerStyle: { backgroundColor: '#F8FAFC', elevation: 0, shadowOpacity: 0 },
       }}
     >
       <Stack.Screen
@@ -91,8 +95,9 @@ function ReportsStack() {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerTintColor: '#0052CC',
-        headerTitleStyle: { fontWeight: '600' },
+        headerTintColor: '#0F2167',
+        headerTitleStyle: { fontWeight: '700', color: '#1E293B' },
+        headerStyle: { backgroundColor: '#F8FAFC', elevation: 0, shadowOpacity: 0 },
       }}
     >
       <Stack.Screen
@@ -128,9 +133,10 @@ export default function DistributorNavigator() {
 
           return <MaterialCommunityIcons name={iconName} size={size} color={color} />;
         },
-        tabBarActiveTintColor: '#0052CC',
-        tabBarInactiveTintColor: '#666',
-        tabBarLabelStyle: { fontSize: 10, marginBottom: 4 },
+        tabBarActiveTintColor: '#0F2167',
+        tabBarInactiveTintColor: '#94A3B8',
+        tabBarStyle: { backgroundColor: '#FFFFFF', borderTopWidth: 0, elevation: 8, shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: -4 }, height: 64, paddingBottom: 8 },
+        tabBarLabelStyle: { fontSize: 11, fontWeight: '700', marginBottom: 4 },
       })}
     >
       <Tab.Screen

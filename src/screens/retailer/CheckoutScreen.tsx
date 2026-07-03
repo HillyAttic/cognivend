@@ -6,6 +6,16 @@ import orderService from '../../services/orderService';
 import { clearCart } from '../../store/slices/cartSlice';
 import { addOrder } from '../../store/slices/orderSlice';
 
+const PREMIUM_NAVY = '#0F2167';
+const PREMIUM_SURFACE = '#FFFFFF';
+const PREMIUM_BG = '#F8FAFC';
+const PREMIUM_TEXT = '#1E293B';
+const PREMIUM_MUTED = '#64748B';
+const ACCENT_TEAL = '#14B8A6';
+const ACCENT_EMERALD = '#10B981';
+const ACCENT_AMBER = '#F59E0B';
+const ACCENT_ROSE = '#EF4444';
+
 export default function CheckoutScreen({ route, navigation }: any) {
   const dispatch = useDispatch();
   const { items, totalAmount } = route.params;
@@ -25,7 +35,7 @@ export default function CheckoutScreen({ route, navigation }: any) {
       const order = await orderService.createOrder('user_123', orderItems, totalAmount);
       dispatch(addOrder(order));
       dispatch(clearCart());
-      
+
       Alert.alert('Success', 'Order placed successfully', [{ text: 'OK', onPress: () => navigation.navigate('Orders') }]);
     } catch (error) {
       Alert.alert('Error', 'Failed to place order');
@@ -37,7 +47,7 @@ export default function CheckoutScreen({ route, navigation }: any) {
   return (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.section}>
+        <View style={styles.summaryCard}>
           <Text style={styles.sectionTitle}>Order Summary</Text>
           {items.map((item: any, index: number) => (
             <View key={index} style={styles.summaryItem}>
@@ -49,7 +59,7 @@ export default function CheckoutScreen({ route, navigation }: any) {
 
         <View style={styles.divider} />
 
-        <View style={styles.section}>
+        <View style={styles.summaryCard}>
           <View style={styles.totalRow}>
             <Text style={styles.label}>Subtotal</Text>
             <Text style={styles.value}>${totalAmount.toFixed(2)}</Text>
@@ -66,15 +76,15 @@ export default function CheckoutScreen({ route, navigation }: any) {
 
         <View style={styles.divider} />
 
-        <View style={styles.section}>
+        <View style={styles.summaryCard}>
           <View style={styles.grandTotal}>
             <Text style={styles.grandTotalLabel}>Total Amount</Text>
             <Text style={styles.grandTotalAmount}>${totalAmount.toFixed(2)}</Text>
           </View>
         </View>
 
-        <View style={styles.termsContainer}>
-          <MaterialCommunityIcons name="information-outline" size={16} color="#0052CC" />
+        <View style={styles.infoCard}>
+          <MaterialCommunityIcons name="information-outline" size={18} color={PREMIUM_NAVY} />
           <Text style={styles.termsText}>Payment will be processed after order confirmation</Text>
         </View>
       </ScrollView>
@@ -92,26 +102,71 @@ export default function CheckoutScreen({ route, navigation }: any) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F5F7FA' },
+  container: { flex: 1, backgroundColor: PREMIUM_BG },
   scrollContent: { paddingHorizontal: 16, paddingVertical: 12 },
-  section: { backgroundColor: '#FFFFFF', borderRadius: 8, padding: 12, marginBottom: 12 },
-  sectionTitle: { fontSize: 14, fontWeight: '600', color: '#000', marginBottom: 12 },
-  summaryItem: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: '#F0F0F0' },
-  itemName: { fontSize: 13, color: '#000', fontWeight: '500' },
-  itemDetails: { fontSize: 12, color: '#666' },
-  divider: { height: 1, backgroundColor: '#E0E0E0', marginVertical: 8 },
-  totalRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8 },
-  label: { fontSize: 13, color: '#666' },
-  value: { fontSize: 13, fontWeight: '600', color: '#000' },
-  grandTotal: { backgroundColor: '#E8F0FE', borderRadius: 8, padding: 16, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  grandTotalLabel: { fontSize: 14, color: '#0052CC', fontWeight: '600' },
-  grandTotalAmount: { fontSize: 24, fontWeight: '700', color: '#0052CC' },
-  termsContainer: { flexDirection: 'row', gap: 8, marginTop: 12, padding: 12, backgroundColor: '#E8F0FE', borderRadius: 8, alignItems: 'flex-start' },
-  termsText: { flex: 1, fontSize: 12, color: '#0052CC', lineHeight: 16 },
-  footer: { flexDirection: 'row', gap: 12, padding: 12, backgroundColor: '#FFFFFF', borderTopWidth: 1, borderTopColor: '#E0E0E0' },
-  cancelButton: { flex: 1, borderWidth: 1, borderColor: '#0052CC', borderRadius: 8, height: 48, justifyContent: 'center', alignItems: 'center' },
-  cancelText: { color: '#0052CC', fontWeight: '600' },
-  placeButton: { flex: 1, backgroundColor: '#0052CC', borderRadius: 8, height: 48, justifyContent: 'center', alignItems: 'center' },
-  placeText: { color: '#FFFFFF', fontWeight: '600' },
+  summaryCard: {
+    backgroundColor: PREMIUM_SURFACE,
+    borderRadius: 16,
+    padding: 16,
+    marginBottom: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  sectionTitle: { fontSize: 16, fontWeight: '700', color: PREMIUM_TEXT, marginBottom: 14 },
+  summaryItem: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: '#F1F5F9' },
+  itemName: { fontSize: 14, color: PREMIUM_TEXT, fontWeight: '600' },
+  itemDetails: { fontSize: 13, color: PREMIUM_MUTED },
+  divider: { height: 8 },
+  totalRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10 },
+  label: { fontSize: 14, color: PREMIUM_MUTED, fontWeight: '500' },
+  value: { fontSize: 14, fontWeight: '700', color: PREMIUM_TEXT },
+  grandTotal: {
+    backgroundColor: '#E0E7FF',
+    borderRadius: 12,
+    padding: 18,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  grandTotalLabel: { fontSize: 15, color: PREMIUM_NAVY, fontWeight: '700' },
+  grandTotalAmount: { fontSize: 26, fontWeight: '800', color: PREMIUM_NAVY },
+  infoCard: {
+    flexDirection: 'row',
+    gap: 12,
+    marginTop: 12,
+    padding: 14,
+    backgroundColor: '#E0E7FF',
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  termsText: { flex: 1, fontSize: 13, color: PREMIUM_NAVY, fontWeight: '600', lineHeight: 18 },
+  footer: { flexDirection: 'row', gap: 12, padding: 14, backgroundColor: PREMIUM_SURFACE, borderTopWidth: 1, borderTopColor: '#F1F5F9' },
+  cancelButton: {
+    flex: 1,
+    borderWidth: 1.5,
+    borderColor: PREMIUM_NAVY,
+    borderRadius: 12,
+    height: 52,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  cancelText: { color: PREMIUM_NAVY, fontWeight: '700', fontSize: 15 },
+  placeButton: {
+    flex: 1,
+    backgroundColor: PREMIUM_NAVY,
+    borderRadius: 12,
+    height: 52,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 12,
+    elevation: 4,
+  },
+  placeText: { color: '#FFFFFF', fontWeight: '700', fontSize: 15 },
   disabledButton: { opacity: 0.6 },
 });

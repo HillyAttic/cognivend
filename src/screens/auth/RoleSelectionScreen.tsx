@@ -12,20 +12,28 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 const { width } = Dimensions.get('window');
 
+const PREMIUM_NAVY = '#0F2167';
+const PREMIUM_SURFACE = '#FFFFFF';
+const PREMIUM_BG = '#F8FAFC';
+const PREMIUM_TEXT = '#1E293B';
+const PREMIUM_MUTED = '#64748B';
+const ACCENT_TEAL = '#14B8A6';
+const ACCENT_AMBER = '#F59E0B';
+
 const ROLES = [
   {
     id: 'retailer',
     title: 'Retailer',
     description: 'Browse & order products',
     icon: 'shopping-outline',
-    color: '#0052CC',
+    color: ACCENT_TEAL,
   },
   {
     id: 'distributor',
     title: 'Distributor Admin',
     description: 'Manage orders & inventory',
     icon: 'view-dashboard-outline',
-    color: '#FF6B35',
+    color: ACCENT_AMBER,
   },
 ];
 
@@ -35,7 +43,7 @@ export default function RoleSelectionScreen({ navigation }: any) {
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.header}>
           <Text style={styles.title}>Distributor Core OS</Text>
-          <Text style={styles.subtitle}>Select Your Role to Continue</Text>
+          <Text style={styles.subtitle}>Select your role to continue</Text>
         </View>
 
         <View style={styles.rolesContainer}>
@@ -46,13 +54,15 @@ export default function RoleSelectionScreen({ navigation }: any) {
               onPress={() => navigation.navigate('Login', { role: role.id })}
               activeOpacity={0.8}
             >
-              <View style={[styles.iconContainer, { backgroundColor: `${role.color}15` }]}>
-                <MaterialCommunityIcons name={role.icon} size={48} color={role.color} />
+              <View style={styles.cardTop}>
+                <View style={[styles.iconContainer, { backgroundColor: role.color }]}>
+                  <MaterialCommunityIcons name={role.icon} size={32} color="#FFFFFF" />
+                </View>
               </View>
               <Text style={styles.roleTitle}>{role.title}</Text>
               <Text style={styles.roleDescription}>{role.description}</Text>
-              <View style={styles.arrow}>
-                <MaterialCommunityIcons name="chevron-right" size={24} color={role.color} />
+              <View style={styles.cardBottom}>
+                <MaterialCommunityIcons name="arrow-right" size={22} color={role.color} />
               </View>
             </TouchableOpacity>
           ))}
@@ -72,26 +82,26 @@ export default function RoleSelectionScreen({ navigation }: any) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F5F7FA',
+    backgroundColor: PREMIUM_BG,
   },
   scrollContent: {
     flexGrow: 1,
-    paddingHorizontal: 20,
+    paddingHorizontal: 24,
     paddingVertical: 40,
   },
   header: {
-    marginBottom: 50,
+    marginBottom: 40,
     alignItems: 'center',
   },
   title: {
     fontSize: 32,
     fontWeight: '700',
-    color: '#0052CC',
+    color: PREMIUM_NAVY,
     marginBottom: 12,
   },
   subtitle: {
     fontSize: 16,
-    color: '#666',
+    color: PREMIUM_MUTED,
     textAlign: 'center',
   },
   rolesContainer: {
@@ -99,37 +109,39 @@ const styles = StyleSheet.create({
     marginBottom: 40,
   },
   roleCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    backgroundColor: PREMIUM_SURFACE,
+    borderRadius: 18,
     padding: 24,
     borderTopWidth: 4,
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 2 },
+    shadowColor: '#0F2167',
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 3,
+  },
+  cardTop: {
+    marginBottom: 16,
   },
   iconContainer: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 16,
   },
   roleTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#000',
+    color: PREMIUM_TEXT,
     marginBottom: 4,
   },
   roleDescription: {
     fontSize: 14,
-    color: '#666',
+    color: PREMIUM_MUTED,
     marginBottom: 12,
   },
-  arrow: {
-    marginTop: 8,
+  cardBottom: {
+    alignItems: 'flex-end',
   },
   footer: {
     alignItems: 'center',
@@ -137,12 +149,12 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 14,
-    color: '#666',
+    color: PREMIUM_MUTED,
     marginBottom: 8,
   },
   signupLink: {
     fontSize: 14,
-    color: '#0052CC',
+    color: PREMIUM_NAVY,
     fontWeight: '600',
   },
 });
