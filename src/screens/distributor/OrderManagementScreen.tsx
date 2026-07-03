@@ -3,12 +3,12 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   FlatList,
   TextInput,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 const PREMIUM_NAVY = '#0F2167';
@@ -106,7 +106,7 @@ export default function OrderManagementScreen() {
 
               <View style={styles.orderDetails}>
                 <View style={styles.detailItem}>
-                  <MaterialCommunityIcons name="package-multiple" size={16} color={PREMIUM_MUTED} />
+                  <MaterialCommunityIcons name="package-variant" size={16} color={PREMIUM_MUTED} />
                   <Text style={styles.detailText}>{item.items} items</Text>
                 </View>
                 <View style={styles.detailItem}>

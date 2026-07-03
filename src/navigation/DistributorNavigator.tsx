@@ -1,7 +1,9 @@
 import React from 'react';
+import { View, Platform } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import DistributorHomeScreen from '../screens/distributor/DistributorHomeScreen';
 import OrderManagementScreen from '../screens/distributor/OrderManagementScreen';
@@ -110,6 +112,12 @@ function ReportsStack() {
 }
 
 export default function DistributorNavigator() {
+  const insets = useSafeAreaInsets();
+  // 6 tabs on a small device — keep icon/label compact, push bottom above the system nav
+  const TAB_BAR_BASE = 64;
+  const TAB_BAR_HEIGHT = TAB_BAR_BASE + Math.max(insets.bottom, Platform.OS === 'android' ? 8 : 0);
+  const TAB_BAR_PADDING_BOTTOM = Math.max(insets.bottom, Platform.OS === 'android' ? 8 : 0);
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
@@ -131,12 +139,42 @@ export default function DistributorNavigator() {
             iconName = focused ? 'account' : 'account-outline';
           }
 
-          return <MaterialCommunityIcons name={iconName} size={size} color={color} />;
+          return (
+            <View
+              style={{
+                width: 40,
+                height: 30,
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginTop: 4,
+              }}
+            >
+              <MaterialCommunityIcons name={iconName} size={22} color={color} />
+            </View>
+          );
         },
         tabBarActiveTintColor: '#0F2167',
         tabBarInactiveTintColor: '#94A3B8',
-        tabBarStyle: { backgroundColor: '#FFFFFF', borderTopWidth: 0, elevation: 8, shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 12, shadowOffset: { width: 0, height: -4 }, height: 64, paddingBottom: 8 },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '700', marginBottom: 4 },
+        tabBarItemStyle: { paddingVertical: 2 },
+        tabBarStyle: {
+          backgroundColor: '#FFFFFF',
+          borderTopWidth: 0,
+          elevation: 8,
+          shadowColor: '#000',
+          shadowOpacity: 0.06,
+          shadowRadius: 12,
+          shadowOffset: { width: 0, height: -4 },
+          height: TAB_BAR_HEIGHT,
+          paddingBottom: TAB_BAR_PADDING_BOTTOM,
+          paddingTop: 4,
+        },
+        tabBarLabelStyle: {
+          fontSize: 10,
+          fontWeight: '700',
+          marginTop: 0,
+          marginBottom: 0,
+          letterSpacing: 0.1,
+        },
       })}
     >
       <Tab.Screen

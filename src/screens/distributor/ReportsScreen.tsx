@@ -3,11 +3,11 @@ import {
   View,
   Text,
   StyleSheet,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 const PREMIUM_NAVY = '#0F2167';
@@ -70,7 +70,7 @@ export default function ReportsScreen() {
           </View>
           <View style={styles.metricCard}>
             <View style={[styles.metricIcon, { backgroundColor: '#E0F5E8' }]}>
-              <MaterialCommunityIcons name="package-multiple" size={24} color={ACCENT_EMERALD} />
+              <MaterialCommunityIcons name="package-variant" size={24} color={ACCENT_EMERALD} />
             </View>
             <Text style={styles.metricValue}>328</Text>
             <Text style={styles.metricLabel}>Total Orders</Text>

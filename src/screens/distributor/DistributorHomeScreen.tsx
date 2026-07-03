@@ -1,5 +1,7 @@
 import React, { useEffect } from 'react';
-import { View, Text, StyleSheet, SafeAreaView, ScrollView, TouchableOpacity, Dimensions } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Dimensions } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { useSelector, useDispatch } from 'react-redux';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { RootState } from '../../store';
@@ -21,6 +23,7 @@ export default function DistributorHomeScreen({ navigation }: any) {
   const dispatch = useDispatch();
   const user = useSelector((state: RootState) => state.auth.user);
   const { metrics, topSalesReps, loading } = useSelector((state: RootState) => state.dashboard);
+  const tabBarHeight = useBottomTabBarHeight();
 
   useEffect(() => { loadDashboardData(); }, []);
 
@@ -59,8 +62,11 @@ export default function DistributorHomeScreen({ navigation }: any) {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
+      <ScrollView
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: 32 + tabBarHeight }]}
+        showsVerticalScrollIndicator={false}
+      >
         {/* Header */}
         <View style={styles.header}>
           <View>
@@ -150,7 +156,7 @@ export default function DistributorHomeScreen({ navigation }: any) {
           <View style={styles.actionsGrid}>
             <TouchableOpacity style={styles.actionButton} onPress={() => navigation.navigate('OrderManagement')} activeOpacity={0.85}>
               <View style={[styles.actionIconBg, { backgroundColor: '#E0E7FF' }]}>
-                <MaterialCommunityIcons name="package-multiple" size={26} color={PREMIUM_NAVY} />
+                <MaterialCommunityIcons name="package-variant" size={26} color={PREMIUM_NAVY} />
               </View>
               <Text style={styles.actionLabel}>Orders</Text>
             </TouchableOpacity>
