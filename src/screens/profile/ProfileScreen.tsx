@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { useSelector, useDispatch } from 'react-redux';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { RootState } from '../../store';
@@ -16,6 +17,7 @@ const ACCENT_ROSE = '#EF4444';
 export default function ProfileScreen({ navigation }: any) {
   const dispatch = useDispatch();
   const user = useSelector((state: RootState) => state.auth.user);
+  const tabBarHeight = useBottomTabBarHeight();
 
   const handleLogout = () => {
     Alert.alert('Logout', 'Are you sure?', [
@@ -31,8 +33,8 @@ export default function ProfileScreen({ navigation }: any) {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scrollContent}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
+      <ScrollView contentContainerStyle={[styles.scrollContent, { paddingBottom: 32 + tabBarHeight }]}>
         <View style={styles.profileHeader}>
           <View style={styles.avatar}>
             <MaterialCommunityIcons name="account" size={40} color={PREMIUM_SURFACE} />

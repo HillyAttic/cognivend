@@ -8,6 +8,7 @@ import {
   Dimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState, AppDispatch } from '../../store';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -27,10 +28,14 @@ export default function RetailerHomeScreen({ navigation }: any) {
   const user = useSelector((state: RootState) => state.auth.user);
   const orders = useSelector((state: RootState) => state.orders.items);
   const cart = useSelector((state: RootState) => state.cart);
+  const tabBarHeight = useBottomTabBarHeight();
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
+      <ScrollView
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: 32 + tabBarHeight }]}
+        showsVerticalScrollIndicator={false}
+      >
         {/* Header */}
         <View style={styles.header}>
           <View>

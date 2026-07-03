@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, FlatList, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
 import { useSelector, useDispatch } from 'react-redux';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { RootState } from '../../store';
@@ -17,6 +18,7 @@ const ACCENT_ROSE = '#EF4444';
 export default function CartScreen({ navigation }: any) {
   const dispatch = useDispatch();
   const { items, totalAmount } = useSelector((state: RootState) => state.cart);
+  const tabBarHeight = useBottomTabBarHeight();
 
   const handleCheckout = () => {
     if (items.length === 0) {
@@ -58,9 +60,9 @@ export default function CartScreen({ navigation }: any) {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       {items.length === 0 ? (
-        <View style={styles.emptyContainer}>
+        <View style={[styles.emptyContainer, { paddingBottom: tabBarHeight }]}>
           <MaterialCommunityIcons name="shopping-outline" size={72} color="#CBD5E1" />
           <Text style={styles.emptyTitle}>Your cart is empty</Text>
           <Text style={styles.emptySubtitle}>Add items from the catalog to get started.</Text>
@@ -74,11 +76,11 @@ export default function CartScreen({ navigation }: any) {
             data={items}
             renderItem={renderItem}
             keyExtractor={(item) => item.product.id}
-            contentContainerStyle={styles.listContent}
+            contentContainerStyle={[styles.listContent, { paddingBottom: 16 + tabBarHeight }]}
             showsVerticalScrollIndicator={false}
           />
 
-          <View style={styles.footer}>
+          <View style={[styles.footer, { paddingBottom: 20 + tabBarHeight }]}>
             <View style={styles.totalSection}>
               <Text style={styles.totalLabel}>Total Amount</Text>
               <Text style={styles.totalAmount}>${totalAmount.toFixed(2)}</Text>
